@@ -1,6 +1,6 @@
 # 零点杠杆 · NEON LEVER
 
-[![Play Online](https://img.shields.io/badge/Play-Online-1668E3?style=for-the-badge)](https://jasonitem.github.io/neon-lever/)
+[![Play Online](https://img.shields.io/badge/Play-Online-1668E3?style=for-the-badge)](https://open-design.app/artifact/fad81e74-7dc5-56cb-aec5-b629f2486b2f/cb94310b-8b71-43cb-ba84-1cc7f80a04aa)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
@@ -9,7 +9,9 @@
 > 在一台虚构的 macOS「零点 OS」上，用专业交易终端操作外汇保证金市场。  
 > 本金 ¥100,000，目标 ¥100,000,000。高杠杆放大利润，也放大毁灭。
 
-**在线游玩：** [https://jasonitem.github.io/neon-lever/](https://jasonitem.github.io/neon-lever/)
+**在线游玩（立即可用）：** [Open Design 游玩链接](https://open-design.app/artifact/fad81e74-7dc5-56cb-aec5-b629f2486b2f/cb94310b-8b71-43cb-ba84-1cc7f80a04aa)
+
+**GitHub Pages（自动部署）：** [https://jasonitem.github.io/neon-lever/](https://jasonitem.github.io/neon-lever/)
 
 ---
 
@@ -73,7 +75,9 @@
 
 ### 直接玩（推荐）
 
-打开：**[https://jasonitem.github.io/neon-lever/](https://jasonitem.github.io/neon-lever/)**  
+- **立即可玩：** [Open Design 托管版](https://open-design.app/artifact/fad81e74-7dc5-56cb-aec5-b629f2486b2f/cb94310b-8b71-43cb-ba84-1cc7f80a04aa)
+- **GitHub Pages：** [https://jasonitem.github.io/neon-lever/](https://jasonitem.github.io/neon-lever/)（随 `main` 分支自动构建部署）
+
 建议使用桌面端 Chrome / Edge / Firefox；首次点击页面后才会启用音频（浏览器策略）。
 
 ### 本地开发
