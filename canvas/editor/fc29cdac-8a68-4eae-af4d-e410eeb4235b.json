@@ -1,0 +1,83 @@
+{
+  "version": 1,
+  "nodes": {
+    "doc-main": {
+      "x": 96,
+      "y": 96
+    },
+    "doc-style": {
+      "x": 96,
+      "y": 576
+    },
+    "mockup-trading": {
+      "x": 90,
+      "y": 1020
+    },
+    "hero-neutral": {
+      "x": 656,
+      "y": 96
+    },
+    "hero-determined": {
+      "x": 656,
+      "y": 576
+    },
+    "hero-happy": {
+      "x": 656,
+      "y": 1056
+    },
+    "hero-nervous": {
+      "x": 1216,
+      "y": 96
+    },
+    "hero-shock": {
+      "x": 1216,
+      "y": 576
+    },
+    "hero-despair": {
+      "x": 1216,
+      "y": 1056
+    },
+    "hero-calm": {
+      "x": 1776,
+      "y": 96
+    },
+    "bg-title": {
+      "x": 1776,
+      "y": 576
+    },
+    "bg-room": {
+      "x": 1776,
+      "y": 1056
+    },
+    "bg-night": {
+      "x": 2336,
+      "y": 96
+    },
+    "cat-bit": {
+      "x": 2336,
+      "y": 576
+    },
+    "item-guitar": {
+      "x": 2336,
+      "y": 1056
+    },
+    "item-figure": {
+      "x": 2896,
+      "y": 96
+    },
+    "item-console": {
+      "x": 2896,
+      "y": 576
+    },
+    "item-monitor": {
+      "x": 2896,
+      "y": 1056
+    }
+  },
+  "viewport": {
+    "x": 8.86693416421599,
+    "y": 246.47609327167504,
+    "zoom": 0.43527528164806273
+  },
+  "view": "canvas"
+}

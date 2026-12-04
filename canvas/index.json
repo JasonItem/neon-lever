@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "mainDocumentId": "main",
+  "boards": [
+    { "id": "fc29cdac-8a68-4eae-af4d-e410eeb4235b", "name": "零点杠杆 NEON LEVER" }
+  ],
+  "documents": [
+    { "id": "main", "title": "《零点杠杆 NEON LEVER》主设计文档" },
+    { "id": "style", "title": "视觉风格圣经 · 霓虹赛博" }
+  ]
+}

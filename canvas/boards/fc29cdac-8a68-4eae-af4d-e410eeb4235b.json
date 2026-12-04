@@ -1,0 +1,355 @@
+{
+  "version": 1,
+  "viewport": {
+    "width": 2400,
+    "height": 1600
+  },
+  "nodes": [
+    {
+      "id": "doc-main",
+      "type": "document",
+      "data": {
+        "documentId": "main"
+      },
+      "title": "主设计文档",
+      "description": "完整机制规格、特效清单与资产清单"
+    },
+    {
+      "id": "doc-style",
+      "type": "document",
+      "data": {
+        "documentId": "style"
+      },
+      "title": "视觉风格圣经",
+      "description": "霓虹赛博配色、字体与角色设定,生成提示词的风格来源"
+    },
+    {
+      "id": "mockup-trading",
+      "type": "image",
+      "data": {
+        "prompt": "Cyberpunk trading terminal game UI mockup, dark navy-black background, glowing neon cyan and magenta holographic panels, a large candlestick chart with red and green glowing candles in the center, a yellow-black hazard striped liquidation line across the chart, left side character panel with a silver-haired girl in black techwear jacket with cyan glowing circuit trims, bottom HUD bar with numeric readouts in monospace font, leverage buttons, a sanity meter and an awakening gauge glowing green, right side chat feed panel, scanlines and subtle chromatic aberration, rain-streaked neon city window in the background, dramatic tense mood, high detail digital illustration, 16:9 game screen composition",
+        "promptSource": {
+          "type": "node",
+          "nodeId": "doc-style"
+        },
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "2K",
+        "aspectRatio": "16:9",
+        "images": []
+      },
+      "title": "视觉方向稿:交易主屏(mockup,不进游戏)",
+      "description": "用于锁定霓虹赛博交易终端的视觉方向:UI 布局、配色、发光质感"
+    },
+    {
+      "id": "hero-neutral",
+      "type": "image",
+      "data": {
+        "prompt": "Character portrait, bust-up view, a 20-year-old East Asian girl trader named Zero: short asymmetrical silver-white bob haircut with one glowing neon-cyan streak on the left side, sharp indigo eyes with faint cyan ring highlights, slightly tired with faint eye bags, wearing a black cropped techwear jacket with glowing cyan circuit trim over a dark grey turtleneck, thin holographic AR glasses hanging at her collar, calm neutral expression with a hint of a smirk, standing in a dark room lit by cyan and magenta neon rim light, rain and neon city bokeh behind her, cyberpunk anime illustration style, clean cel shading with neon glow accents, dark navy-black background, 3:4 portrait",
+        "promptSource": {
+          "type": "node",
+          "nodeId": "doc-style"
+        },
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "1K",
+        "aspectRatio": "3:4",
+        "images": []
+      },
+      "title": "角色立绘:零(平静)",
+      "description": "主角锚点立绘,其余表情以它为参考保持一致"
+    },
+    {
+      "id": "hero-determined",
+      "type": "image",
+      "data": {
+        "prompt": "Same character, same outfit and hairstyle: 20-year-old East Asian girl trader Zero, silver-white asymmetrical bob with glowing neon-cyan streak, black techwear jacket with cyan circuit trim, dark grey turtleneck, AR glasses at collar. Expression: fierce determined grin, eyes blazing with cyan glow, leaning forward, fist clenched, neon rim light. Cyberpunk anime illustration, cel shading with neon glow, dark navy background, 3:4 portrait",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "1K",
+        "aspectRatio": "3:4",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "hero-neutral"
+          }
+        ]
+      },
+      "title": "角色立绘:零(燃起斗志)",
+      "description": "开仓/觉醒时的表情"
+    },
+    {
+      "id": "hero-happy",
+      "type": "image",
+      "data": {
+        "prompt": "Same character, same outfit and hairstyle: East Asian girl trader Zero, silver-white asymmetrical bob with glowing neon-cyan streak, black techwear jacket with cyan circuit trim, dark grey turtleneck, AR glasses at collar. Expression: ecstatic greedy joy, big open-mouth laugh, eyes sparkling with yen-sign-like glints, both hands up, warm magenta and gold neon light on her face. Cyberpunk anime illustration, cel shading with neon glow, dark navy background, 3:4 portrait",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "1K",
+        "aspectRatio": "3:4",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "hero-neutral"
+          }
+        ]
+      },
+      "title": "角色立绘:零(大赚狂喜)",
+      "description": "盈利/爆赚/贪婪表情"
+    },
+    {
+      "id": "hero-nervous",
+      "type": "image",
+      "data": {
+        "prompt": "Same character, same outfit and hairstyle: East Asian girl trader Zero, silver-white asymmetrical bob with glowing neon-cyan streak, black techwear jacket with cyan circuit trim, dark grey turtleneck, AR glasses at collar. Expression: nervous and sweating, uneasy tight smile, eyes darting sideways, cold blue neon light, subtle sweat drops. Cyberpunk anime illustration, cel shading with neon glow, dark navy background, 3:4 portrait",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "1K",
+        "aspectRatio": "3:4",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "hero-neutral"
+          }
+        ]
+      },
+      "title": "角色立绘:零(紧张冒汗)",
+      "description": "浮亏/逼近强平线时的表情"
+    },
+    {
+      "id": "hero-shock",
+      "type": "image",
+      "data": {
+        "prompt": "Same character, same outfit and hairstyle: East Asian girl trader Zero, silver-white asymmetrical bob with glowing neon-cyan streak, black techwear jacket with cyan circuit trim, dark grey turtleneck, AR glasses at collar. Expression: pure shock, wide trembling eyes with tiny pupils, pale face, mouth open, harsh red alarm light from screen below on her face. Cyberpunk anime illustration, cel shading with neon glow, dark navy background, 3:4 portrait",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "1K",
+        "aspectRatio": "3:4",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "hero-neutral"
+          }
+        ]
+      },
+      "title": "角色立绘:零(震惊)",
+      "description": "闪崩/黑天鹅/爆仓瞬间的表情"
+    },
+    {
+      "id": "hero-despair",
+      "type": "image",
+      "data": {
+        "prompt": "Same character, same outfit and hairstyle: East Asian girl trader Zero, silver-white asymmetrical bob with glowing neon-cyan streak, black techwear jacket with cyan circuit trim, dark grey turtleneck, AR glasses at collar. Expression: despair, hollow sunken eyes with tears welling, dark shadows on face, head slightly down, dim cold blue light, a tear streak, utterly defeated. Cyberpunk anime illustration, cel shading with neon glow, dark navy background, 3:4 portrait",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "1K",
+        "aspectRatio": "3:4",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "hero-neutral"
+          }
+        ]
+      },
+      "title": "角色立绘:零(绝望)",
+      "description": "大亏/精神崩溃时的表情"
+    },
+    {
+      "id": "hero-calm",
+      "type": "image",
+      "data": {
+        "prompt": "Same character, same outfit and hairstyle: East Asian girl trader Zero, silver-white asymmetrical bob with glowing neon-cyan streak, black techwear jacket with cyan circuit trim, dark grey turtleneck, AR glasses at collar. Expression: serene closed-eyes calm, eyes gently closed, small peaceful smile, breathing slowly, soft cyan glow, relaxed shoulders. Cyberpunk anime illustration, cel shading with neon glow, dark navy background, 3:4 portrait",
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "1K",
+        "aspectRatio": "3:4",
+        "images": [
+          {
+            "type": "node",
+            "nodeId": "hero-neutral"
+          }
+        ]
+      },
+      "title": "角色立绘:零(深呼吸冷静)",
+      "description": "深呼吸/夜晚时的表情"
+    },
+    {
+      "id": "bg-title",
+      "type": "image",
+      "data": {
+        "prompt": "Cyberpunk city skyline at night in heavy rain, dense skyscrapers covered in glowing neon signage in cyan and magenta, one giant holographic candlestick chart billboard floating between towers, wet streets reflecting neon, low camera looking up, moody dramatic atmosphere, dark navy-black sky, cinematic digital illustration, 16:9",
+        "promptSource": {
+          "type": "node",
+          "nodeId": "doc-style"
+        },
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "2K",
+        "aspectRatio": "16:9",
+        "images": []
+      },
+      "title": "场景:标题屏霓虹天际线",
+      "description": "标题菜单背景"
+    },
+    {
+      "id": "bg-room",
+      "type": "image",
+      "data": {
+        "prompt": "A cramped night-time apartment trading desk seen from slightly behind and to the side: three glowing monitors showing financial charts, tangled cables, energy drink cans, a mechanical keyboard, a small black robot cat sitting on the desk, big window with neon cyberpunk city in rain, cyan and magenta neon glow lighting the messy room, dark navy-black tones, cinematic digital illustration, no people, 16:9",
+        "promptSource": {
+          "type": "node",
+          "nodeId": "doc-style"
+        },
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "2K",
+        "aspectRatio": "16:9",
+        "images": []
+      },
+      "title": "场景:深夜公寓交易台",
+      "description": "交易主屏背景(弱化处理后垫底)"
+    },
+    {
+      "id": "bg-night",
+      "type": "image",
+      "data": {
+        "prompt": "The same cramped apartment trading room at 4am, monitors in sleep mode showing only faint glow, single desk lamp, rain on the window, neon city lights dimmed, quiet lonely melancholic mood, dark blue and grey tones with faint magenta neon reflection, no people, cinematic digital illustration, 16:9",
+        "promptSource": {
+          "type": "node",
+          "nodeId": "doc-style"
+        },
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "2K",
+        "aspectRatio": "16:9",
+        "images": []
+      },
+      "title": "场景:凌晨的房间",
+      "description": "夜晚结算屏背景"
+    },
+    {
+      "id": "cat-bit",
+      "type": "image",
+      "data": {
+        "prompt": "A small cute robot cat sitting upright, matte black metal body with glowing neon-cyan edge lines and joints, bright cyan glowing eyes, thin antenna tail, compact and stylish, front view, centered on a plain very dark navy background, cyberpunk pet design, clean digital illustration, 1:1",
+        "promptSource": {
+          "type": "node",
+          "nodeId": "doc-style"
+        },
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "1K",
+        "aspectRatio": "1:1",
+        "images": []
+      },
+      "title": "角色:机械猫比特",
+      "description": "宠物机械猫,夜屏互动与踩键盘事件用"
+    },
+    {
+      "id": "item-guitar",
+      "type": "image",
+      "data": {
+        "prompt": "A single electric guitar leaning at an angle, dark body with cyan neon edge glow, worn and loved, centered on a plain very dark navy background, cyberpunk prop icon style, clean digital illustration, 1:1",
+        "promptSource": {
+          "type": "node",
+          "nodeId": "doc-style"
+        },
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "512",
+        "aspectRatio": "1:1",
+        "images": []
+      },
+      "title": "家当:电吉他",
+      "description": "入金面板可变卖道具图标"
+    },
+    {
+      "id": "item-figure",
+      "type": "image",
+      "data": {
+        "prompt": "A small anime figurine on a display base, cute character figure with magenta neon glow accents, centered on a plain very dark navy background, cyberpunk prop icon style, clean digital illustration, 1:1",
+        "promptSource": {
+          "type": "node",
+          "nodeId": "doc-style"
+        },
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "512",
+        "aspectRatio": "1:1",
+        "images": []
+      },
+      "title": "家当:手办收藏",
+      "description": "入金面板可变卖道具图标"
+    },
+    {
+      "id": "item-console",
+      "type": "image",
+      "data": {
+        "prompt": "A sleek game console with a wireless controller, matte black with cyan neon light strips, centered on a plain very dark navy background, cyberpunk prop icon style, clean digital illustration, 1:1",
+        "promptSource": {
+          "type": "node",
+          "nodeId": "doc-style"
+        },
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "512",
+        "aspectRatio": "1:1",
+        "images": []
+      },
+      "title": "家当:游戏机",
+      "description": "入金面板可变卖道具图标"
+    },
+    {
+      "id": "item-monitor",
+      "type": "image",
+      "data": {
+        "prompt": "A slim secondary computer monitor showing a faint chart on screen, matte black with cyan neon glow, centered on a plain very dark navy background, cyberpunk prop icon style, clean digital illustration, 1:1",
+        "promptSource": {
+          "type": "node",
+          "nodeId": "doc-style"
+        },
+        "model": {
+          "provider": "codex-cli",
+          "id": "codex-image"
+        },
+        "resolution": "512",
+        "aspectRatio": "1:1",
+        "images": []
+      },
+      "title": "家当:副屏显示器",
+      "description": "入金面板可变卖道具图标"
+    }
+  ],
+  "edges": [],
+  "id": "fc29cdac-8a68-4eae-af4d-e410eeb4235b"
+}

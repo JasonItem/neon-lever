@@ -1,0 +1,250 @@
+[
+  {
+    "recoveryId": "059c4774-202f-48e4-948d-602ab4361900",
+    "inputRevision": "2a6ea2e5dd2c32d0b4f851b666c5482a1ac7aced9f7949653b412a17176c59b6",
+    "id": "31579847-312b-413b-8f9a-fe97024eef6c",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-04T03:29:30.404Z",
+    "status": "failed",
+    "title": "# 视觉风格圣经 · 霓虹赛博 · 暗夜交易终端\n\n整体基调:深夜霓虹都市的非法交易终端。深空黑底 + 霓虹青/品红双主色 + 警戒黄,玻璃拟态面板,扫描线与暗角,轻微色差描边。所有 UI 发光、锐利、有数据感,像 HUD 而不是漫画。\n\n## 主色板\n- 深空黑 #07090F(底) / 面板 #0D1220 半透明\n- 霓虹青 #00E5FF(主 UI/多头辅助/理智)\n- 霓虹品红 #FF2",
+    "context": {
+      "projectId": "bc88b672-3500-48db-bfe5-4a10f702ed4c",
+      "boardId": "fc29cdac-8a68-4eae-af4d-e410eeb4235b",
+      "nodeId": "item-figure"
+    },
+    "upstream": {
+      "doc-style": "text:xcsqf6mrgx"
+    },
+    "model": {
+      "provider": "codex-cli",
+      "providerName": "Codex CLI",
+      "id": "codex-image",
+      "name": "Codex Image",
+      "protocol": "codex-cli",
+      "sizes": [],
+      "generationOptions": [],
+      "supportsResolution": false,
+      "supportsAspectRatio": false,
+      "supportsReferenceImage": true,
+      "maxOutputs": 1
+    },
+    "error": "The 'gpt-5.6-sol' model is not supported when using Codex with a ChatGPT account."
+  },
+  {
+    "recoveryId": "44f52db0-aaa3-4583-bea3-e1d41f8e61f0",
+    "inputRevision": "d3a6bdb11450dc9f125694f8052caaae1303d1f2832997b64c935ddc732fe338",
+    "id": "05282214-4a12-4963-81a9-61e96151a7f6",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-04T03:29:29.683Z",
+    "status": "failed",
+    "title": "# 视觉风格圣经 · 霓虹赛博 · 暗夜交易终端\n\n整体基调:深夜霓虹都市的非法交易终端。深空黑底 + 霓虹青/品红双主色 + 警戒黄,玻璃拟态面板,扫描线与暗角,轻微色差描边。所有 UI 发光、锐利、有数据感,像 HUD 而不是漫画。\n\n## 主色板\n- 深空黑 #07090F(底) / 面板 #0D1220 半透明\n- 霓虹青 #00E5FF(主 UI/多头辅助/理智)\n- 霓虹品红 #FF2",
+    "context": {
+      "projectId": "bc88b672-3500-48db-bfe5-4a10f702ed4c",
+      "boardId": "fc29cdac-8a68-4eae-af4d-e410eeb4235b",
+      "nodeId": "item-guitar"
+    },
+    "upstream": {
+      "doc-style": "text:xcsqf6mrgx"
+    },
+    "model": {
+      "provider": "codex-cli",
+      "providerName": "Codex CLI",
+      "id": "codex-image",
+      "name": "Codex Image",
+      "protocol": "codex-cli",
+      "sizes": [],
+      "generationOptions": [],
+      "supportsResolution": false,
+      "supportsAspectRatio": false,
+      "supportsReferenceImage": true,
+      "maxOutputs": 1
+    },
+    "error": "The 'gpt-5.6-sol' model is not supported when using Codex with a ChatGPT account."
+  },
+  {
+    "recoveryId": "b2c57add-155d-4d7b-bed7-690bee5cb64b",
+    "inputRevision": "c7316d8f1b0479bb6b050ca30887be9bbc439376287ccc8ad7cb86b28a19962e",
+    "id": "828ee889-e02d-41d2-ad98-9c01c1de4853",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-04T03:29:29.140Z",
+    "status": "failed",
+    "title": "# 视觉风格圣经 · 霓虹赛博 · 暗夜交易终端\n\n整体基调:深夜霓虹都市的非法交易终端。深空黑底 + 霓虹青/品红双主色 + 警戒黄,玻璃拟态面板,扫描线与暗角,轻微色差描边。所有 UI 发光、锐利、有数据感,像 HUD 而不是漫画。\n\n## 主色板\n- 深空黑 #07090F(底) / 面板 #0D1220 半透明\n- 霓虹青 #00E5FF(主 UI/多头辅助/理智)\n- 霓虹品红 #FF2",
+    "context": {
+      "projectId": "bc88b672-3500-48db-bfe5-4a10f702ed4c",
+      "boardId": "fc29cdac-8a68-4eae-af4d-e410eeb4235b",
+      "nodeId": "cat-bit"
+    },
+    "upstream": {
+      "doc-style": "text:xcsqf6mrgx"
+    },
+    "model": {
+      "provider": "codex-cli",
+      "providerName": "Codex CLI",
+      "id": "codex-image",
+      "name": "Codex Image",
+      "protocol": "codex-cli",
+      "sizes": [],
+      "generationOptions": [],
+      "supportsResolution": false,
+      "supportsAspectRatio": false,
+      "supportsReferenceImage": true,
+      "maxOutputs": 1
+    },
+    "error": "The 'gpt-5.6-sol' model is not supported when using Codex with a ChatGPT account."
+  },
+  {
+    "recoveryId": "5402e007-cf31-42a4-a064-95a2d92e07f4",
+    "inputRevision": "18b40c0aaab5d9244d904f70abf34fd2dc429fe41d10efbf9f78619b7368df01",
+    "id": "b21a1e3f-f736-4842-bc63-ac340a5df9a4",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-04T03:29:28.542Z",
+    "status": "failed",
+    "title": "# 视觉风格圣经 · 霓虹赛博 · 暗夜交易终端\n\n整体基调:深夜霓虹都市的非法交易终端。深空黑底 + 霓虹青/品红双主色 + 警戒黄,玻璃拟态面板,扫描线与暗角,轻微色差描边。所有 UI 发光、锐利、有数据感,像 HUD 而不是漫画。\n\n## 主色板\n- 深空黑 #07090F(底) / 面板 #0D1220 半透明\n- 霓虹青 #00E5FF(主 UI/多头辅助/理智)\n- 霓虹品红 #FF2",
+    "context": {
+      "projectId": "bc88b672-3500-48db-bfe5-4a10f702ed4c",
+      "boardId": "fc29cdac-8a68-4eae-af4d-e410eeb4235b",
+      "nodeId": "bg-night"
+    },
+    "upstream": {
+      "doc-style": "text:xcsqf6mrgx"
+    },
+    "model": {
+      "provider": "codex-cli",
+      "providerName": "Codex CLI",
+      "id": "codex-image",
+      "name": "Codex Image",
+      "protocol": "codex-cli",
+      "sizes": [],
+      "generationOptions": [],
+      "supportsResolution": false,
+      "supportsAspectRatio": false,
+      "supportsReferenceImage": true,
+      "maxOutputs": 1
+    },
+    "error": "The 'gpt-5.6-sol' model is not supported when using Codex with a ChatGPT account."
+  },
+  {
+    "recoveryId": "89014bc9-e66c-4e63-8834-22b25c88216c",
+    "inputRevision": "bc9d3de3eb53152e76ebf49a22457d4fbaefd6f61e3684159bb340b7bdc5b314",
+    "id": "0b14e783-9020-4fe2-a5ea-3d82485f6d60",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-04T03:29:27.968Z",
+    "status": "failed",
+    "title": "# 视觉风格圣经 · 霓虹赛博 · 暗夜交易终端\n\n整体基调:深夜霓虹都市的非法交易终端。深空黑底 + 霓虹青/品红双主色 + 警戒黄,玻璃拟态面板,扫描线与暗角,轻微色差描边。所有 UI 发光、锐利、有数据感,像 HUD 而不是漫画。\n\n## 主色板\n- 深空黑 #07090F(底) / 面板 #0D1220 半透明\n- 霓虹青 #00E5FF(主 UI/多头辅助/理智)\n- 霓虹品红 #FF2",
+    "context": {
+      "projectId": "bc88b672-3500-48db-bfe5-4a10f702ed4c",
+      "boardId": "fc29cdac-8a68-4eae-af4d-e410eeb4235b",
+      "nodeId": "bg-room"
+    },
+    "upstream": {
+      "doc-style": "text:xcsqf6mrgx"
+    },
+    "model": {
+      "provider": "codex-cli",
+      "providerName": "Codex CLI",
+      "id": "codex-image",
+      "name": "Codex Image",
+      "protocol": "codex-cli",
+      "sizes": [],
+      "generationOptions": [],
+      "supportsResolution": false,
+      "supportsAspectRatio": false,
+      "supportsReferenceImage": true,
+      "maxOutputs": 1
+    },
+    "error": "The 'gpt-5.6-sol' model is not supported when using Codex with a ChatGPT account."
+  },
+  {
+    "recoveryId": "131dbcff-91d4-4cfb-a13d-455f573a8511",
+    "inputRevision": "0c9082463f791b9fa68b29d50eb6fbbfa50a886ce4475d5de370ac8fff494a80",
+    "id": "b9a84efe-60cf-449f-881e-7cb7cbc7d2f5",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-04T03:29:27.505Z",
+    "status": "failed",
+    "title": "# 视觉风格圣经 · 霓虹赛博 · 暗夜交易终端\n\n整体基调:深夜霓虹都市的非法交易终端。深空黑底 + 霓虹青/品红双主色 + 警戒黄,玻璃拟态面板,扫描线与暗角,轻微色差描边。所有 UI 发光、锐利、有数据感,像 HUD 而不是漫画。\n\n## 主色板\n- 深空黑 #07090F(底) / 面板 #0D1220 半透明\n- 霓虹青 #00E5FF(主 UI/多头辅助/理智)\n- 霓虹品红 #FF2",
+    "context": {
+      "projectId": "bc88b672-3500-48db-bfe5-4a10f702ed4c",
+      "boardId": "fc29cdac-8a68-4eae-af4d-e410eeb4235b",
+      "nodeId": "bg-title"
+    },
+    "upstream": {
+      "doc-style": "text:xcsqf6mrgx"
+    },
+    "model": {
+      "provider": "codex-cli",
+      "providerName": "Codex CLI",
+      "id": "codex-image",
+      "name": "Codex Image",
+      "protocol": "codex-cli",
+      "sizes": [],
+      "generationOptions": [],
+      "supportsResolution": false,
+      "supportsAspectRatio": false,
+      "supportsReferenceImage": true,
+      "maxOutputs": 1
+    },
+    "error": "The 'gpt-5.6-sol' model is not supported when using Codex with a ChatGPT account."
+  },
+  {
+    "recoveryId": "3b233650-6095-4e29-81bd-4862a12bef9d",
+    "inputRevision": "814035fd034d9d60b879719068cb24d764577a586830abb6ef7b6da94f2d4e1a",
+    "id": "8561a195-c772-4688-bf02-e616eb99023a",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-04T03:29:27.179Z",
+    "status": "failed",
+    "title": "# 视觉风格圣经 · 霓虹赛博 · 暗夜交易终端\n\n整体基调:深夜霓虹都市的非法交易终端。深空黑底 + 霓虹青/品红双主色 + 警戒黄,玻璃拟态面板,扫描线与暗角,轻微色差描边。所有 UI 发光、锐利、有数据感,像 HUD 而不是漫画。\n\n## 主色板\n- 深空黑 #07090F(底) / 面板 #0D1220 半透明\n- 霓虹青 #00E5FF(主 UI/多头辅助/理智)\n- 霓虹品红 #FF2",
+    "context": {
+      "projectId": "bc88b672-3500-48db-bfe5-4a10f702ed4c",
+      "boardId": "fc29cdac-8a68-4eae-af4d-e410eeb4235b",
+      "nodeId": "hero-neutral"
+    },
+    "upstream": {
+      "doc-style": "text:xcsqf6mrgx"
+    },
+    "model": {
+      "provider": "codex-cli",
+      "providerName": "Codex CLI",
+      "id": "codex-image",
+      "name": "Codex Image",
+      "protocol": "codex-cli",
+      "sizes": [],
+      "generationOptions": [],
+      "supportsResolution": false,
+      "supportsAspectRatio": false,
+      "supportsReferenceImage": true,
+      "maxOutputs": 1
+    },
+    "error": "The 'gpt-5.6-sol' model is not supported when using Codex with a ChatGPT account."
+  },
+  {
+    "recoveryId": "818d1716-9177-4956-9bf2-02b1f181514e",
+    "inputRevision": "4fc8e9ab45826aeb434c8cd7754b9fc342f110c0dc83940b12539513764e90fa",
+    "id": "c4f6dec6-0390-4c33-b657-733d920cb93b",
+    "toolId": "generate-image",
+    "createdAt": "2026-12-04T03:29:27.135Z",
+    "status": "failed",
+    "title": "# 视觉风格圣经 · 霓虹赛博 · 暗夜交易终端\n\n整体基调:深夜霓虹都市的非法交易终端。深空黑底 + 霓虹青/品红双主色 + 警戒黄,玻璃拟态面板,扫描线与暗角,轻微色差描边。所有 UI 发光、锐利、有数据感,像 HUD 而不是漫画。\n\n## 主色板\n- 深空黑 #07090F(底) / 面板 #0D1220 半透明\n- 霓虹青 #00E5FF(主 UI/多头辅助/理智)\n- 霓虹品红 #FF2",
+    "context": {
+      "projectId": "bc88b672-3500-48db-bfe5-4a10f702ed4c",
+      "boardId": "fc29cdac-8a68-4eae-af4d-e410eeb4235b",
+      "nodeId": "mockup-trading"
+    },
+    "upstream": {
+      "doc-style": "text:xcsqf6mrgx"
+    },
+    "model": {
+      "provider": "codex-cli",
+      "providerName": "Codex CLI",
+      "id": "codex-image",
+      "name": "Codex Image",
+      "protocol": "codex-cli",
+      "sizes": [],
+      "generationOptions": [],
+      "supportsResolution": false,
+      "supportsAspectRatio": false,
+      "supportsReferenceImage": true,
+      "maxOutputs": 1
+    },
+    "error": "The 'gpt-5.6-sol' model is not supported when using Codex with a ChatGPT account."
+  }
+]

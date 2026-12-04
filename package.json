@@ -1,0 +1,36 @@
+{
+  "name": "neon-lever",
+  "private": false,
+  "version": "1.0.0",
+  "description": "零点杠杆 NEON LEVER — 十天赚一亿的霓虹赛博外汇杠杆模拟游戏",
+  "type": "module",
+  "homepage": "https://jasonitem.github.io/neon-lever/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JasonItem/neon-lever.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JasonItem/neon-lever/issues"
+  },
+  "keywords": [
+    "game",
+    "browser-game",
+    "trading-simulator",
+    "typescript",
+    "vite",
+    "neon-lever"
+  ],
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "vite": "^5.2.0"
+  },
+  "dependencies": {
+    "lucide": "^1.87.0"
+  }
+}
