@@ -1,6 +1,7 @@
 # 零点杠杆 · NEON LEVER
 
-[![Play Online](https://img.shields.io/badge/Play-Online-1668E3?style=for-the-badge)](https://open-design.app/artifact/fad81e74-7dc5-56cb-aec5-b629f2486b2f/cb94310b-8b71-43cb-ba84-1cc7f80a04aa)
+[![Play Online](https://img.shields.io/badge/Play-Online-1668E3?style=for-the-badge)](https://neon-lever.vercel.app)
+[![Deployed on Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=for-the-badge&logo=vercel)](https://vercel.com/jasontomail-3124s-projects/neon-lever)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)](https://vitejs.dev/)
@@ -9,9 +10,9 @@
 > 在一台虚构的 macOS「零点 OS」上，用专业交易终端操作外汇保证金市场。  
 > 本金 ¥100,000，目标 ¥100,000,000。高杠杆放大利润，也放大毁灭。
 
-**在线游玩（立即可用）：** [Open Design 游玩链接](https://open-design.app/artifact/fad81e74-7dc5-56cb-aec5-b629f2486b2f/cb94310b-8b71-43cb-ba84-1cc7f80a04aa)
+**在线游玩：** [https://neon-lever.vercel.app](https://neon-lever.vercel.app)
 
-**GitHub Pages（自动部署）：** [https://jasonitem.github.io/neon-lever/](https://jasonitem.github.io/neon-lever/)
+开源仓库：[https://github.com/JasonItem/neon-lever](https://github.com/JasonItem/neon-lever)
 
 ---
 
@@ -73,12 +74,11 @@
 
 ## 在线游玩 & 本地运行
 
-### 直接玩（推荐）
+### 直接玩
 
-- **立即可玩：** [Open Design 托管版](https://open-design.app/artifact/fad81e74-7dc5-56cb-aec5-b629f2486b2f/cb94310b-8b71-43cb-ba84-1cc7f80a04aa)
-- **GitHub Pages：** [https://jasonitem.github.io/neon-lever/](https://jasonitem.github.io/neon-lever/)（随 `main` 分支自动构建部署）
+打开：**[https://neon-lever.vercel.app](https://neon-lever.vercel.app)**
 
-建议使用桌面端 Chrome / Edge / Firefox；首次点击页面后才会启用音频（浏览器策略）。
+建议桌面端 Chrome / Edge / Firefox；首次点击页面后才会启用音频（浏览器策略）。
 
 ### 本地开发
 
@@ -97,7 +97,7 @@ npm run build
 npm run preview
 ```
 
-构建产物在 `dist/`。部署到 GitHub Pages 时需设置环境变量 `GITHUB_PAGES=true`（CI 已配置），以便 Vite `base` 使用 `/neon-lever/`。
+构建产物在 `dist/`。
 
 ---
 
@@ -105,17 +105,19 @@ npm run preview
 
 | 层 | 选型 | 说明 |
 |----|------|------|
-| 语言 | TypeScript | 严格够用、无强制 any 压制以外 |
+| 语言 | TypeScript | 够用即可，无强制过度严格 |
 | 构建 | Vite 5 | 开发热更 + 静态资源打包 |
 | 渲染 | Canvas 2D + DOM | K 线 / 特效层 + macOS 式 HUD |
 | 音频 | Web Audio API | 全程序化合成 BGM / SFX，无音频文件 |
 | 图标 | [lucide](https://lucide.dev) (MIT) | 菜单栏 / Dock / 聊天等 |
 | 存档 | `localStorage` | 设置与续关 |
+| 托管 | [Vercel](https://vercel.com) | 推送 `main` 自动部署 |
 
 ### 源码结构
 
 ```
 ├── index.html              # 桌面壳、交易窗、聊天窗、样式
+├── vercel.json             # Vercel 构建与 SPA 回退
 ├── src/
 │   ├── main.ts             # 入口
 │   ├── game.ts             # 主循环、图表、玩法编排
@@ -130,8 +132,7 @@ npm run preview
 │   ├── icons.ts            # lucide 图标装配
 │   └── assets/pet/         # 宠物精灵图集 (CC BY 4.0)
 ├── canvas/documents/       # 设计文档（主玩法 / 视觉）
-├── CREDITS.md              # 第三方素材署名
-└── .github/workflows/      # GitHub Pages 自动部署
+└── CREDITS.md              # 第三方素材署名
 ```
 
 设计文档详见：[`canvas/documents/main.md`](canvas/documents/main.md)。
@@ -163,22 +164,16 @@ npm run preview
 
 ## 部署说明（维护者）
 
-本仓库通过 GitHub Actions 在推送 `main` 后自动构建并发布到 **GitHub Pages**：
+本仓库已连接 **Vercel**，推送 `main` 即自动构建并发布生产环境。
 
-1. Settings → Pages → Source 选择 **GitHub Actions**
-2. 推送后查看 Actions「Deploy GitHub Pages」是否成功
-3. 访问 `https://<user>.github.io/neon-lever/`
+- 项目面板：[vercel.com/.../neon-lever](https://vercel.com/jasontomail-3124s-projects/neon-lever)
+- 生产域名：[https://neon-lever.vercel.app](https://neon-lever.vercel.app)
+- 配置文件：[`vercel.json`](vercel.json)（Vite 框架、`dist` 输出、SPA rewrite）
 
-本地模拟 Pages 构建：
-
-```bash
-# Windows PowerShell
-$env:GITHUB_PAGES='true'; npm run build
-```
+本地手动部署：
 
 ```bash
-# bash
-GITHUB_PAGES=true npm run build
+npx vercel --prod
 ```
 
 ---

@@ -1,10 +1,7 @@
 import { defineConfig } from 'vite';
 
-/** GitHub Pages project site needs `/repo-name/` base; local/dev stays `/`. */
-const base = process.env.GITHUB_PAGES === 'true' ? '/neon-lever/' : '/';
-
 export default defineConfig({
-  base,
+  base: '/',
   build: {
     outDir: 'dist',
     assetsInlineLimit: 4096,

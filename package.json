@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "description": "零点杠杆 NEON LEVER — 十天赚一亿的霓虹赛博外汇杠杆模拟游戏",
   "type": "module",
-  "homepage": "https://jasonitem.github.io/neon-lever/",
+  "homepage": "https://neon-lever.vercel.app",
   "repository": {
     "type": "git",
     "url": "https://github.com/JasonItem/neon-lever.git"
