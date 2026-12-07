@@ -140,7 +140,7 @@ export function renderOrders() {
     if (!el) {
       el = document.createElement('div');
       el.className = 'tb-row';
-      el.innerHTML = '<span class="c-id"></span><span class="c-time"></span><span class="c-dir"></span><span class="c-avg"></span><span class="c-not"></span><span class="c-lev"></span><span class="c-mar"></span><span class="c-liq"></span><span class="c-pnl"></span><span><button data-oc="' + o.id + '">平仓</button></span>';
+      el.innerHTML = '<span class="c-id" data-l="订单"></span><span class="c-time" data-l="时间"></span><span class="c-dir" data-l="方向"></span><span class="c-avg" data-l="开仓价"></span><span class="c-not" data-l="名义金额"></span><span class="c-lev" data-l="杠杆"></span><span class="c-mar" data-l="保证金"></span><span class="c-liq" data-l="爆仓价"></span><span class="c-pnl" data-l="浮动盈亏"></span><span class="c-act"><button data-oc="' + o.id + '">平仓</button></span>';
       body.appendChild(el);
       rowEls.set(o.id, el);
     }

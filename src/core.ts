@@ -69,7 +69,7 @@ export function newGame(seed?: number) {
     curve: [] as number[], marks: [] as any[],
     dayStartEq: C.BAL0, dayDep: 0, dayLiq: 0, dayPnl: 0, lastDayPnl: 0,
     dm: DAY_MOODS[0], dmUsed: [] as string[], dstat: null, hist: [] as any[], streak: 0, ghost: null, ms: {} as any,
-    morning: null, over: false, paused: false, sessionOver: false,
+    morning: null, over: false, paused: false, sessionOver: false, endless: false,
     flags: {} as any, used: {} as any, chatT: 60, night: null, levBefore: 100,
     brkD: 0, brkFlash: 0, brkCD: 0, lockSay: 0, lockMid: 0, msSeen: {} as any, msQ: null,
   };

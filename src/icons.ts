@@ -5,7 +5,7 @@ import {
   CalendarDays, StickyNote, Terminal, Settings, Trash2, Users, Star, Newspaper,
   Search, Phone, MoreHorizontal, Smile, Scissors, Mic, Wallet, CreditCard, Undo2,
   Sun, Waves, CloudFog, Wind, Tornado, Drama, Paperclip, FolderOpen, Heart, Moon,
-  Guitar, Gamepad2, Monitor, Sparkles,
+  Guitar, Gamepad2, Monitor, Sparkles, Signal, Wifi, BatteryFull, ChevronRight, ChevronLeft, Check, Image,
 } from 'lucide';
 
 export const ICONS = {
@@ -14,7 +14,7 @@ export const ICONS = {
   CalendarDays, StickyNote, Terminal, Settings, Trash2, Users, Star, Newspaper,
   Search, Phone, MoreHorizontal, Smile, Scissors, Mic, Wallet, CreditCard, Undo2,
   Sun, Waves, CloudFog, Wind, Tornado, Drama, Paperclip, FolderOpen, Heart, Moon,
-  Guitar, Gamepad2, Monitor, Sparkles,
+  Guitar, Gamepad2, Monitor, Sparkles, Signal, Wifi, BatteryFull, ChevronRight, ChevronLeft, Check, Image,
 };
 
 /** 把 <i data-lucide="xxx"> 渲染为 lucide 图标(可重复调用,动态内容安全) */

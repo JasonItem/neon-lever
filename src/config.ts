@@ -29,8 +29,14 @@ export const C = {
 };
 export const NDAYS = 10, LAST = NDAYS - 1;
 const CN_NUM = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
-export const dayName = (d: number) => d === LAST ? '最后一天' : '第' + CN_NUM[d] + '天';
-export const paceAt = (d: number) => C.BAL0 * Math.pow(C.GOAL / C.BAL0, (d + 1) / NDAYS);
+
+/* 模式:十天挑战 / 无限模式 */
+export let MODE_ENDLESS = false;
+export const setModeEndless = (b: boolean) => { MODE_ENDLESS = b; };
+
+export const dayName = (d: number) =>
+  (!MODE_ENDLESS && d === LAST) ? '最后一天' : (d < CN_NUM.length ? '第' + CN_NUM[d] + '天' : '第' + (d + 1) + '天');
+export const paceAt = (d: number) => Math.min(C.GOAL, C.BAL0 * Math.pow(C.GOAL / C.BAL0, (d + 1) / NDAYS));
 export const PACE_REWARD = { san: 6, rev: 9 };
 
 /* ============ 盘面性格 ============ */

@@ -1,7 +1,7 @@
 /* ============ 主控:屏幕流程 / K线渲染 / 日夜循环 / 输入 ============ */
 import {
   $, $$, clamp, lerp, vr, yen, syen, wan, hhmm, dayName, paceAt, C, NDAYS, LAST,
-  LINES, DISCLAIMER, rankTitle, pick, rnd,
+  LINES, DISCLAIMER, rankTitle, pick, rnd, setModeEndless,
 } from './config';
 import {
   G, newGame, startDay, closeDay, tick, order, closePos, deposit, sellItem, withdraw,
@@ -315,13 +315,22 @@ function drawCurveEnd() {
 
 /* ============ 日流程 ============ */
 function beginRun(continueRun = false) {
-  if (!continueRun) newGame();
+  if (!continueRun) { newGame(); G.endless = MODE === 'endless'; setModeEndless(G.endless); }
+  hideTempOverlays();
+  closeModal(); closeSheet();
   fxClear();
   show('game');
   G.screen = 'game';
   if (!continueRun) openDay(0);
 }
+/* 清理上一局残留的临时浮层(QTE/崩溃/闭眼),避免弹窗滞留到新一局 */
+function hideTempOverlays() {
+  $('#qte')?.classList.add('hidden');
+  $('#breakdown')?.classList.add('hidden');
+  $('#eyes-cover')?.classList.add('hidden');
+}
 function openDay(d: number) {
+  hideTempOverlays();
   G.screen = 'game';
   show('game');
   startDay(d);
@@ -416,13 +425,14 @@ function sleep() {
     }
   }
   if (g.over) return;
-  if (g.day >= LAST) { finalize('out'); return; }
+  if (!g.endless && g.day >= LAST) { finalize('out'); return; }
   openDay(g.day + 1);
 }
 /* ============ 结局 ============ */
 function finalize(kind: string) {
   const g = G;
   if (g.screen === 'end') return;
+  hideTempOverlays();
   g.screen = 'end';
   g.over = true;
   show('end');
@@ -540,7 +550,7 @@ function bindInputs() {
       fn();
     });
   };
-  click('#btn-start', () => { startStory(); });
+  click('#btn-start', () => { beginRun(false); });
   click('#btn-continue', () => {
     if (loadSave()) { show('game'); G.screen = G.screen === 'night' ? 'night' : 'game'; if (G.screen === 'night') goNight(); else say('继续。K 线还在等我。', 2.5); }
     else toast('没有可用的存档');
@@ -576,7 +586,7 @@ function bindInputs() {
   click('#btn-resist', () => resistUrge());
   click('#btn-n-close', () => nightClose());
   click('#btn-sleep', () => sleep());
-  click('#btn-restart', () => { newGame(); startStory(); });
+  click('#btn-restart', () => { beginRun(false); });
   click('#btn-totitle', () => { G.screen = 'title'; show('title'); });
   // 微信聊天发送
   const sendChat = () => {
@@ -623,25 +633,98 @@ function bindInputs() {
   });
 }
 
-/* ============ 开场剧情 ============ */
-const STORY = [
-  ['新湾市 · 凌晨两点 · 二十四小时便利店', '零在这家便利店,上了四年夜班。'],
-  ['店长', '零……这家店,月底就要关门了。'],
-  ['零', '……那,我剩下的,就只有这十万块存款了。'],
-  ['某天夜里 · 财经广告', '“十天,赚到一亿。你,敢不敢?”'],
-  ['零', '……我敢。'],
-];
-function startStory() {
-  let i = 0;
-  const step = () => {
-    if (i >= STORY.length) { beginRun(false); return; }
-    const [a, b] = STORY[i];
-    modal(a, `<p style="font-size:16px;line-height:2">${b}</p>`, [
-      { t: '下一格 →', primary: true, fn: () => { closeModal(); i++; step(); } },
-      { t: '跳过', fn: () => { closeModal(); beginRun(false); } },
-    ]);
+/* ============ 模式选择:十天挑战 / 无限模式 ============ */
+let MODE: 'classic' | 'endless' = 'classic';
+function applyModeUI() {
+  for (const b of $$('.mode-row .chip')) b.classList.toggle('on', (b as HTMLElement).dataset.mode === MODE);
+  const tg = document.querySelector('#screen-title .tagline') as HTMLElement | null;
+  if (tg) tg.textContent = MODE === 'endless' ? '无限 · 一亿 · 别爆仓' : '十天 · 一亿 · 别爆仓';
+  const goal = document.getElementById('w-date');
+  if (goal) goal.textContent = MODE === 'endless' ? '目标:无限模式,冲一亿' : '目标:十天赚到一亿';
+}
+function initModeSelect() {
+  try { const m = localStorage.getItem('nl-mode'); if (m === 'endless' || m === 'classic') MODE = m; } catch (e) { }
+  applyModeUI();
+  for (const b of $$('.mode-row .chip')) {
+    b.addEventListener('click', () => {
+      MODE = ((b as HTMLElement).dataset.mode === 'endless') ? 'endless' : 'classic';
+      applyModeUI();
+      try { localStorage.setItem('nl-mode', MODE); } catch (e) { }
+    });
+  }
+}
+
+/* ============ iOS 手机壳(主屏 / App / 设置) ============ */
+function iosGoHome() {
+  document.body.classList.remove('app-trade', 'app-chat');
+  $('#ios-settings')?.classList.add('hidden');
+}
+function iosOpenApp(app: string) {
+  if (app === 'settings') { $('#ios-settings')?.classList.remove('hidden'); return; }
+  const act: Record<string, string> = {
+    help: 'help', about: 'about', deposit: 'deposit', calendar: 'calendar', wallpaper: 'wall:bing-next',
   };
-  step();
+  if (act[app]) { onOsAction(act[app]); return; }
+  document.body.classList.remove('app-trade', 'app-chat');
+  if (app === 'trade') document.body.classList.add('app-trade');
+  else if (app === 'chat') document.body.classList.add('app-chat');
+}
+/* 即按即触发:解决 iOS WebView 对 click 的偶发吞失/延迟;同一手势只触发一次 */
+function tap(el: Element | null, fn: () => void) {
+  if (!el) return;
+  let armed = false;
+  el.addEventListener('pointerdown', (e: Event) => {
+    if ((e as PointerEvent).button != null && (e as PointerEvent).button !== 0) return;
+    armed = true;
+    fn();
+  });
+  el.addEventListener('click', () => {
+    if (armed) { armed = false; return; } // pointerdown 已处理,忽略合成 click
+    fn(); // 键盘/辅助技术触发的 click 仍然生效
+  });
+}
+
+function initMobileShell() {
+  for (const b of $$('.app-icon')) {
+    tap(b, () => iosOpenApp((b as HTMLElement).dataset.app || 'trade'));
+  }
+  tap($('#home-indicator'), iosGoHome);
+  for (const b of $$('.ios-back')) tap(b, iosGoHome);
+  tap($('#ios-set-done'), () => $('#ios-settings')?.classList.add('hidden'));
+  tap($('#ios-search'), () => toast('这里没有可搜索的内容~', '搜索'));
+  // 所有 [data-mk] 动作按钮(设置 Sheet / App 动作条)
+  for (const b of $$('[data-mk]')) {
+    tap(b, () => onOsAction((b as HTMLElement).dataset.mk || ''));
+  }
+  // App 内 Tab 切换(下单/订单/账户)——按下即切
+  document.body.dataset.mtab = 'order';
+  for (const b of $$('#app-tabs [data-mtab]')) {
+    tap(b, () => {
+      document.body.dataset.mtab = (b as HTMLElement).dataset.mtab || 'order';
+      for (const x of $$('#app-tabs [data-mtab]')) x.classList.remove('on');
+      b.classList.add('on');
+    });
+  }
+  // 主屏小组件/状态栏同步(桌面小组件仍在更新,这里镜像其值)
+  setInterval(() => {
+    const t = $('#ib-time');
+    if (t) t.textContent = hhmm(G ? G.minute : 0);
+    const copy = (src: string, dst: string) => {
+      const a = document.getElementById(src), z = document.getElementById(dst);
+      if (a && z) z.textContent = a.textContent;
+    };
+    copy('w-mood', 'hw-cond'); copy('w-moodtip', 'hw-tip');
+    copy('w-gday', 'hw-red'); copy('w-daynum', 'hw-num'); copy('w-goal', 'hw-grey');
+    if (G) {
+      const sf = $('#san-fill') as HTMLElement | null;
+      if (sf) sf.style.width = clamp(G.san, 0, 100) + '%';
+      const st = $('#san-txt'); if (st) st.textContent = String(Math.round(G.san));
+      const ab = document.querySelector('#app-actions button[data-mk="awaken"]') as HTMLButtonElement | null;
+      if (ab) ab.disabled = !(G && G.rev >= 100);
+    }
+  }, 500);
+  // 手机启动 = 直接全屏打开交易 App(与手机 App 启动一致)
+  if (window.matchMedia('(max-width: 860px)').matches) iosOpenApp('trade');
 }
 
 /* ============ 主循环 ============ */
@@ -750,6 +833,17 @@ function onOsAction(k: string) {
     case 'awaken': awaken(); break;
     case 'fast': toggleFast(); break;
     case 'pause': togglePause(); break;
+    case 'calendar': {
+      const news = dayNews(G.day).map((e: any) => `<li>${hhmm(e.min)} <b>${e.plain}</b> ★${e.stars} ${e.fx}${e.f ? ' · 预期 ' + e.f : ''}</li>`).join('');
+      modal(`${dayName(G.day)} · 今日日程`, `<ul>${news}</ul>`, [{ t: '好', primary: true, fn: closeModal }]);
+      break;
+    }
+    case 'sound':
+      SND.sound = !SND.sound;
+      if (SND.sound) { auInit(); } else if (AU.mus && AU.ctx) AU.mus.gain.setTargetAtTime(0, AU.ctx.currentTime, .1);
+      applySound(true);
+      toast(SND.sound ? '声音:开' : '声音:关', '设置');
+      break;
   }
   if (k.startsWith('wall:')) {
     const sub = k.slice(5);
@@ -811,6 +905,8 @@ export function boot() {
   initDesktop();
   initPet();
   initTicket();
+  initModeSelect();
+  initMobileShell();
   renderIcons();
   bindInputs();
   applySound(false);

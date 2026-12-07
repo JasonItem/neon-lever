@@ -409,7 +409,7 @@ svg.lucide{width:16px;height:16px;vertical-align:middle}
 .tape-1{bottom:14%;transform:rotate(1.2deg);background:rgba(255,75,92,.9);color:#fff}
 .tape span{display:inline-block;animation:taperun 7s linear infinite}
 @keyframes taperun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-#subs{position:absolute;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:145;max-width:min(720px,90vw);
+#subs{position:absolute;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:145;pointer-events:none;max-width:min(720px,90vw);
   padding:11px 20px;border-radius:14px;background:rgba(28,28,32,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
   color:#fff;font-size:clamp(12px,2.2vw,16px);letter-spacing:1.5px;text-align:center;pointer-events:none}
 #taps{position:absolute;inset:0;z-index:160;pointer-events:none}
@@ -431,7 +431,7 @@ svg.lucide{width:16px;height:16px;vertical-align:middle}
 #breakdown .bd-sub{color:#9A9AA0;letter-spacing:3px;font-size:12px}
 
 /* ================= 游戏屏(仅在交易软件窗口内显示) ================= */
-.screen{position:absolute;inset:0;z-index:52;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;padding:16px;overflow-y:auto;
+.screen{position:absolute;inset:0;z-index:52;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:11px;padding:16px 16px 150px;overflow-y:auto;
   background:rgba(248,249,252,.94);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4)}
 .logo{font-family:var(--f-disp);font-style:italic;font-weight:900;letter-spacing:1px;font-size:clamp(22px,3.6vw,46px);line-height:.95;color:#1D1D1F}
 .logo small{display:block;font-family:var(--f-mono);font-size:clamp(10px,1.5vw,14px);letter-spacing:8px;color:#1668E3;margin-top:10px}
@@ -646,6 +646,277 @@ body{background:#0B0B0E;color:#E8E8EA}
 #eyes-cover .ec-txt{color:#6E6E73}
 .mask{background:rgba(8,8,12,.6)}
 
+
+/* ================= 移动端(iOS)适配 ================= */
+button, .chip, .seg-b, .lev, .mb-item, .dock-item, .big-btn, .tb-row button, .dep-row button, .mbtn {
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+input, textarea { font-size: 16px; } /* 防 iOS 聚焦时自动放大 */
+#app { height: 100vh; height: 100dvh; overscroll-behavior: none; }
+.panel { max-height: calc(100dvh - 64px); overflow-y: auto; }
+.mode-row { display:flex; gap:10px; justify-content:center; margin:14px 0 4px }
+.mode-row .chip { cursor:pointer; font-size:12.5px; padding:7px 16px; border-radius:99px }
+.mode-row .chip.on { background:rgba(46,143,255,.28); color:#8FC7FF; box-shadow:inset 0 0 0 1px rgba(46,143,255,.55) }
+
+/* 订单表卡片模式(容器变窄时自动切换) */
+.term-blotter { container-type: inline-size; }
+@container (max-width: 640px) {
+  .tb-cols { display: none; }
+  #orders-body .tb-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 9px; column-gap: 8px; padding: 12px 12px 10px;
+    margin: 8px 2px; border: 1px solid rgba(255,255,255,.09); border-radius: 12px;
+    background: rgba(255,255,255,.03); align-items: start;
+  }
+  #orders-body .tb-row>span::before {
+    content: attr(data-l); display: block; font-size: 9px; letter-spacing: .6px;
+    color: #8A8A8E; margin-bottom: 2px;
+  }
+  #orders-body .tb-row>span { white-space: normal; }
+  #orders-body .tb-row .c-act { grid-column: 1 / -1; width: 100%; margin-top: 2px; }
+  #orders-body .tb-row .c-act button { width: 100%; padding: 10px; }
+}
+
+@media (max-width: 860px) {
+  #desktop { overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 10px; gap: 12px; }
+  [data-rz] { display: none !important; } /* 手机上不缩放窗口 */
+  .win { border-radius: 14px; height: auto !important; max-height: none !important; flex: none !important; }
+  .widgets { flex: none !important; }
+  .win-body { flex: 1 1 auto !important; min-height: auto !important; height: auto !important; }
+  .win .light.zoom { display: none; }
+  .term-main { flex-direction: column; flex: none; height: auto; }
+  .term-center { flex: none; min-height: auto; height: auto; }
+  .chart-wrap { flex: none; min-height: 210px; height: 250px; border-right: none; border-bottom: 1px solid var(--win-line); }
+  .split-h { display: none; }
+  .term-blotter { height: auto !important; min-height: 180px; max-height: none; }
+  .term-side { width: 100%; flex: none; flex-direction: column; overflow: visible; }
+  .term-side .tpanel { min-width: 0; border-right: none; border-bottom: 1px solid var(--win-line); }
+  .term-side .tpanel:last-child { position: static; box-shadow: none; }
+  .acc-big b { font-size: 24px; }
+  .win-title .right { display: none; }
+}
+@media (max-width: 560px) {
+  .widgets { align-items: flex-start; }
+  #pet { width: 104px; height: 112px; }
+  #pet .pet-sprite, #pet .pet-bubble { pointer-events: none; } /* 手机上宠物不拦截触控 */
+  #menubar { overflow-x: auto; scrollbar-width: none; }
+  #menubar::-webkit-scrollbar { display: none; }
+  .brand small { display: none; }
+  .mb-item { padding: 2px 8px; }
+  .mb-right .mb-icon:not(.keep) { display: none; }
+  .dock { overflow-x: auto; justify-content: flex-start; scrollbar-width: none; max-width: calc(100vw - 20px); }
+  .dock::-webkit-scrollbar { display: none; }
+  .dock-item { width: 46px; height: 46px; font-size: 22px; flex: none; }
+  .widgets { width: 100%; flex-direction: row; overflow-x: auto; scrollbar-width: none; }
+  .widgets::-webkit-scrollbar { display: none; }
+  .widget { min-width: 226px; flex: none; }
+  .kb-hint { display: none; }
+  .logo { font-size: 34px; }
+  .tk-chips button, .lev { flex: 1; }
+  .tk-chips { flex-wrap: wrap; }
+  .levs { flex-wrap: wrap; }
+}
+
+
+/* ================= iOS 手机壳(≤860px;iOS 状态栏 / 主屏 / 全屏 App / Sheet) ================= */
+.ios-only{display:none!important}
+.ios-back{display:none}
+@media (max-width: 860px) {
+  .ios-only{display:flex!important}
+  .ios-only.hidden{display:none!important}
+  /* 菜单栏/Dock 由 iOS 状态栏与主屏 Dock 取代 */
+  #menubar{display:none!important}
+  #dock{display:none!important}
+
+  /* —— iOS 状态栏 —— */
+  #ios-bar{position:absolute;top:0;left:0;right:0;z-index:210;height:calc(44px + env(safe-area-inset-top,0px));
+    padding: env(safe-area-inset-top,0px) 18px 0;align-items:center;justify-content:space-between;
+    color:#fff;font-family:var(--f-ui);font-size:14px;font-weight:600;letter-spacing:.2px;
+    text-shadow:0 1px 4px rgba(0,0,0,.45);background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+  #ios-bar .ib-right{display:flex;align-items:center;gap:8px}
+  #ios-bar svg{width:15px;height:15px;opacity:.95}
+  .ib-san{font-size:10.5px;font-weight:700;background:rgba(255,255,255,.22);padding:2.5px 9px;border-radius:99px;letter-spacing:.4px}
+  .ib-batt{width:24px;height:12px;border:1.4px solid rgba(255,255,255,.85);border-radius:4px;position:relative;display:inline-block}
+  .ib-batt i{position:absolute;inset:1.8px;width:72%;background:#fff;border-radius:1.8px}
+  .ib-batt::after{content:"";position:absolute;right:-3.5px;top:3.2px;width:2px;height:5.2px;background:rgba(255,255,255,.85);border-radius:0 2px 2px 0}
+
+  /* —— 桌面容器:壁纸 + 小组件 + 主屏 —— */
+  #desktop{inset:calc(44px + env(safe-area-inset-top,0px)) 0 calc(16px + env(safe-area-inset-bottom,0px)) 0;padding:10px 12px;gap:10px}
+
+  /* —— iOS 主屏 —— */
+  #home-screen{flex-direction:column;flex:1;min-height:0;justify-content:flex-end;gap:16px;padding-bottom:6px}
+  .home-apps{display:grid!important;grid-template-columns:repeat(4,1fr);gap:14px 4px;padding:0 6px}
+  .app-icon{display:flex;flex-direction:column;align-items:center;gap:7px;background:none;border:none;padding:6px 0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  .app-icon:active{transform:scale(.9)}
+  .app-icon:active .ai-tile{filter:brightness(.82)}
+  .ai-tile{width:60px;height:60px;border-radius:15px;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 10px 24px rgba(0,0,0,.34),inset 0 0 0 .5px rgba(255,255,255,.22)}
+  .ai-tile svg{width:29px;height:29px;stroke-width:2;color:#fff}
+  .ai-name{font-size:11px;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.55);font-weight:500}
+  .t-trade{background:linear-gradient(160deg,#2E8FFF,#1257C8)}
+  .t-chat{background:linear-gradient(160deg,#3BD46B,#12A04B)}
+  .t-help{background:linear-gradient(160deg,#FFB340,#F08A1E)}
+  .t-set{background:linear-gradient(160deg,#8E8E96,#56565E)}
+  .ios-dock{display:flex!important;justify-content:space-around;align-items:center;padding:11px 12px;border-radius:26px;
+    background:rgba(255,255,255,.16);backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);
+    box-shadow:0 14px 36px rgba(0,0,0,.3),inset 0 0 0 .5px rgba(255,255,255,.26)}
+  .ios-dock .ai-name{display:none}
+  .ios-dock .ai-tile{width:54px;height:54px;border-radius:14px}
+  #home-indicator{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(4px + env(safe-area-inset-bottom,0px));
+    width:134px;height:5px;border-radius:3px;background:rgba(255,255,255,.88);z-index:230;cursor:pointer;
+    touch-action:manipulation;box-shadow:0 1px 6px rgba(0,0,0,.35)}
+
+  /* —— App 全屏打开 —— */
+  .win{display:none!important}
+  body.app-trade #app-window, body.app-chat #chat-window{display:flex!important;position:fixed!important;
+    inset:calc(44px + env(safe-area-inset-top,0px)) 0 0 0!important;width:auto!important;height:auto!important;
+    border-radius:0;z-index:120;animation:iosapp .22s ease;background:#17171B}
+  @keyframes iosapp{from{transform:scale(.965) translateY(10px)}to{transform:none}}
+  .win-title{display:none} /* 游戏界面顶部不需要导航栏,返回走 Home 指示条 */
+  .win-title .lights{display:none}
+  .win-title .t{font-size:17px;font-weight:700}
+  .win-title .t small{display:none}
+  .ios-back{display:flex;align-items:center;gap:1px;position:absolute;left:6px;top:50%;transform:translateY(-50%);
+    background:none;border:none;color:#2E8FFF;font-size:16px;font-weight:500;cursor:pointer;padding:10px 12px;font-family:var(--f-ui)}
+  .ios-back svg{width:20px;height:20px;stroke-width:2.4}
+  .win-body{overflow-y:auto;-webkit-overflow-scrolling:touch}
+
+  /* —— iOS 组件风 —— */
+  .tpanel{margin:10px;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(255,255,255,.05);padding:13px 14px}
+  .term-side .tpanel:last-child{position:sticky;bottom:0;margin:10px;border-radius:14px}
+  .seg-b{border-radius:12px;font-size:15px}
+  .btn{border-radius:12px;font-size:14px}
+  .big-btn{border-radius:16px}
+  .tk-chips button,.lev{border-radius:10px}
+  #tk-amount{border-radius:12px}
+  .order-preview{border-radius:12px}
+  .tb-row{border-radius:12px}
+
+  /* —— 弹窗 = iOS 底部 Sheet —— */
+  .panel{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;
+    width:auto!important;max-width:none!important;max-height:86dvh;border-radius:22px 22px 0 0;
+    animation:sheetup .26s cubic-bezier(.22,.9,.3,1)}
+  .panel::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:38px;height:4px;
+    border-radius:3px;background:rgba(255,255,255,.32);z-index:2}
+  .ncard{position:fixed!important;top:auto!important;bottom:0!important;left:0!important;right:0!important;
+    width:auto!important;max-width:none!important;border-radius:22px 22px 0 0;animation:sheetup .26s cubic-bezier(.22,.9,.3,1)}
+  @keyframes sheetup{from{transform:translateY(55%);opacity:.65}to{transform:translateY(0);opacity:1}}
+
+  /* —— 设置 Sheet —— */
+  .ios-sheet{position:fixed;left:0;right:0;bottom:0;z-index:240;flex-direction:column;gap:12px;
+    background:rgba(30,30,36,.97);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);
+    border-radius:22px 22px 0 0;padding:8px 16px calc(22px + env(safe-area-inset-bottom,0px));
+    box-shadow:0 -18px 50px rgba(0,0,0,.5);animation:sheetup .26s cubic-bezier(.22,.9,.3,1)}
+  .sheet-grabber{width:38px;height:4px;border-radius:3px;background:rgba(255,255,255,.35);margin:3px auto 6px}
+  .sheet-title{color:#F0F0F2;font-size:16px;font-weight:700;text-align:center;font-family:var(--f-ui)}
+  .ios-list{display:flex;flex-direction:column;gap:1px;background:rgba(255,255,255,.08);border-radius:14px;overflow:hidden}
+  .ios-list button{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#26262C;
+    border:none;color:#E8E8EA;font-size:15px;padding:14px 16px;cursor:pointer;font-family:var(--f-ui);text-align:left}
+  .ios-list button:active{background:#33333A}
+  .ios-list button em{font-style:normal;color:#8A8A8E;font-size:12.5px}
+  .ios-list svg{width:17px;height:17px;color:#7C7C84}
+  .sheet-close{border:none;border-radius:14px;background:rgba(255,255,255,.1);color:#2E8FFF;font-size:16px;
+    font-weight:600;padding:14px;cursor:pointer;font-family:var(--f-ui)}
+}
+
+
+/* ================= iOS 主屏复刻版 + App 内 Tab 零滚动(≤860px) ================= */
+.ios-search{display:none}
+@media (max-width: 860px) {
+  /* 隐藏桌面宠物与旧桌面组件(手机版主屏只保留 iOS 复刻组件) */
+  #pet{display:none!important}
+  #desktop > .widgets{display:none!important}
+
+  /* —— 状态栏:时间 + 电池(复刻参考图) —— */
+  #ios-bar{justify-content:space-between}
+
+  /* —— 主屏:双小组件(复刻参考图) —— */
+  #home-screen{position:relative;z-index:2;flex-direction:column;justify-content:flex-start;gap:0;padding:6px 0 0;overflow-y:auto}
+  .home-widgets{display:grid!important;grid-template-columns:1fr 1fr;gap:12px;padding:12px 14px 2px}
+  .hw-item{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+  .hw{width:100%;aspect-ratio:1/1;border-radius:18px;padding:12px 14px;overflow:hidden;display:flex;flex-direction:column}
+  .hw.weather{background:rgba(122,132,152,.55);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
+  .hw.calendar{background:#FFFFFF}
+  .hw-red{color:#FF3B30;font-size:11px;font-weight:700;letter-spacing:.7px;text-transform:uppercase}
+  .hw-num{color:#0B0B0D;font-family:var(--f-disp);font-size:46px;font-weight:700;line-height:1.02;margin:2px 0 3px;letter-spacing:-1px}
+  .hw-grey{color:#8A8A8E;font-size:11px;line-height:1.5}
+  .hw-big{color:#F2F2F7;font-family:var(--f-disp);font-size:23px;font-weight:700;line-height:1.25}
+  .hw-sub{color:rgba(255,255,255,.78);font-size:11px;line-height:1.65;margin-top:7px}
+  .hw-lbl{font-size:11px;color:rgba(255,255,255,.9);text-shadow:0 1px 5px rgba(0,0,0,.55);font-weight:500}
+
+  /* —— 图标栅格:4 列(复刻参考图) —— */
+  .home-apps{grid-template-columns:repeat(4,1fr);gap:15px 2px;padding:14px 8px 0}
+  .ai-tile{width:58px;height:58px;border-radius:13.5px}
+  .ai-tile svg{width:28px;height:28px}
+  .t-money{background:linear-gradient(160deg,#3BD46B,#0F9E45)}
+  .t-cal{background:linear-gradient(180deg,#FFFFFF,#F2F2F7)}
+  .t-cal svg{color:#FF3B30}
+  .t-photo{background:linear-gradient(160deg,#59C2FF,#2E6FE8)}
+  .t-about{background:linear-gradient(160deg,#FFD34E,#FF9F0A)}
+
+  /* —— Search 胶囊(复刻参考图) —— */
+  .ios-search{display:flex!important;align-items:center;justify-content:center;gap:6px;
+    margin:16px auto 0;padding:8px 24px;border-radius:99px;border:none;cursor:pointer;
+    background:rgba(255,255,255,.22);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    color:#fff;font-size:13px;font-weight:500}
+  .ios-search svg{width:15px;height:15px}
+  .ios-search:active{background:rgba(255,255,255,.32)}
+
+  /* —— Dock:玻璃托盘(复刻参考图) —— */
+  .ios-dock{margin:auto 10px calc(2px + env(safe-area-inset-bottom,0px));padding:12px 16px;border-radius:28px}
+  .ios-dock .ai-tile{width:56px;height:56px;border-radius:13.5px}
+
+  /* —— App 内:零滚动 Tab 布局 —— */
+  .win-body{overflow:hidden}
+  .term-main{display:contents}
+  .term-center{display:contents}
+  .term-side{display:contents}
+  .chart-wrap{flex:none;height:29dvh;min-height:170px;border-right:none;border-bottom:none;margin:6px 8px 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+  .split-h{display:none}
+  .term-blotter,#tp-acct,#tp-order{display:none;flex:1;min-height:0;height:auto!important;max-height:none;
+    margin:8px;border:1px solid rgba(255,255,255,.08);border-radius:14px;background:rgba(255,255,255,.04);
+    overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .term-side .tpanel:last-child{position:static!important}
+  body[data-mtab="order"] #tp-order{display:flex;flex-direction:column}
+  body[data-mtab="blotter"] .term-blotter{display:flex;flex-direction:column}
+  body[data-mtab="acct"] #tp-acct{display:flex;flex-direction:column;gap:10px}
+  #tp-order .tb-empty,.tb-empty{padding:18px}
+  /* 下单票据紧凑化 + 主按钮吸底常驻(标准移动交易 App 手法) */
+  #tp-order{gap:8px}
+  #tp-order h4{margin-bottom:4px}
+  .seg-b{padding:9px 10px;font-size:14px}
+  .tk-row input{height:36px}
+  .tk-chips button{padding:6px 8px;font-size:11.5px}
+  .lev{padding:6px 6px;font-size:11.5px}
+  .order-preview{padding:8px 10px;font-size:11.5px}
+  #btn-place{position:sticky;bottom:0;margin-top:2px;box-shadow:0 -10px 18px rgba(18,18,22,.9)}
+
+  /* —— App 动作条(理智 + 心智按钮) —— */
+  #app-actions{display:flex!important;align-items:center;gap:8px;flex:none;padding:8px 12px;margin:0 8px;
+    position:relative;z-index:60} /* 浮在游戏屏之上,标题/结算时也可点 */
+  #app-actions .san-wrap{flex:1;display:flex;flex-direction:column;gap:5px;min-width:0}
+  #app-actions .san-lbl{font-size:9.5px;color:#8A8A8E;display:flex;justify-content:space-between;letter-spacing:.5px}
+  #app-actions .san-lbl b{color:#E8E8EA;font-family:var(--f-mono)}
+  #app-actions .san-bar{height:5px;border-radius:3px;background:rgba(255,255,255,.13);overflow:hidden}
+  #app-actions .san-bar i{display:block;height:100%;width:72%;background:linear-gradient(90deg,#FF4D8D,#7C4DFF);transition:width .4s}
+  #app-actions button{flex:none;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);
+    color:#E8E8EA;border-radius:11px;padding:10px 13px;font-size:12.5px;cursor:pointer;font-family:var(--f-ui)}
+  #app-actions button:active{background:rgba(255,255,255,.16)}
+  #app-actions button:disabled{opacity:.35}
+
+  /* —— iOS 底部 Tab 栏 —— */
+  #app-tabs{display:flex!important;flex:none;position:relative;z-index:60;
+    border-top:1px solid rgba(255,255,255,.1);
+    background:#16161A; /* 纯色:避免 iOS 对模糊层的点按吞失 */
+    padding:6px 4px calc(12px + env(safe-area-inset-bottom,0px));touch-action:manipulation;
+    -webkit-user-select:none;user-select:none}
+  #app-tabs button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    background:none;border:none;color:#8A8A8E;font-size:11px;padding:12px 0;cursor:pointer;
+    font-family:var(--f-ui);min-height:58px;touch-action:manipulation}
+  #app-tabs button svg{width:22px;height:22px}
+  #app-tabs button.on{color:#2E8FFF}
+}
+
 </style>
 </head>
 <body>
@@ -674,6 +945,27 @@ body{background:#0B0B0E;color:#E8E8EA}
   </div>
 
   <!-- ============ 桌面 ============ -->
+  <!-- ===== iOS 状态栏(仅手机) ===== -->
+  <div id="ios-bar" class="ios-only">
+    <div class="ib-time" id="ib-time">1:36</div>
+    <div class="ib-right"><span class="ib-batt"><i></i></span></div>
+  </div>
+
+  <!-- ===== iOS 设置 Sheet(仅手机) ===== -->
+  <div id="ios-settings" class="ios-sheet ios-only hidden">
+    <div class="sheet-grabber"></div>
+    <div class="sheet-title">设置</div>
+    <div class="ios-list">
+      <button data-mk="wall:bing-next"><span>换一张 Bing 壁纸</span><i data-lucide="chevron-right"></i></button>
+      <button data-mk="wall:bing"><span>壁纸:Bing 每日图片</span><i data-lucide="chevron-right"></i></button>
+      <button data-mk="sound"><span>声音</span><em>开关</em></button>
+      <button data-mk="cc"><span>涨跌颜色</span><em>红涨绿跌 / 绿涨红跌</em></button>
+      <button data-mk="help"><span>玩法指南</span><i data-lucide="chevron-right"></i></button>
+      <button data-mk="about"><span>关于</span><i data-lucide="chevron-right"></i></button>
+    </div>
+    <button class="sheet-close" id="ios-set-done">完成</button>
+  </div>
+
   <div id="desktop">
     <div class="widgets">
       <div class="widget w-cal">
@@ -708,8 +1000,46 @@ body{background:#0B0B0E;color:#E8E8EA}
     </div>
 
     <!-- 交易终端窗口 -->
+    <!-- ===== iOS 主屏(完全复刻 iOS 主屏) ===== -->
+    <div id="home-screen" class="ios-only">
+      <div class="home-widgets">
+        <div class="hw-item">
+          <div class="hw weather">
+            <div class="hw-big" id="hw-cond">—</div>
+            <div class="hw-sub" id="hw-tip">今日行情性格</div>
+          </div>
+          <div class="hw-lbl">盘面天气</div>
+        </div>
+        <div class="hw-item">
+          <div class="hw calendar">
+            <div class="hw-red" id="hw-red">交易日</div>
+            <div class="hw-num" id="hw-num">01</div>
+            <div class="hw-grey" id="hw-grey">今日目标进度线 20.0万</div>
+          </div>
+          <div class="hw-lbl">交易日历</div>
+        </div>
+      </div>
+      <div class="home-apps">
+        <button class="app-icon" data-app="trade"><span class="ai-tile t-trade"><i data-lucide="candlestick-chart"></i></span><span class="ai-name">NEON TRADE</span></button>
+        <button class="app-icon" data-app="chat"><span class="ai-tile t-chat"><i data-lucide="message-circle"></i></span><span class="ai-name">韭菜群</span></button>
+        <button class="app-icon" data-app="deposit"><span class="ai-tile t-money"><i data-lucide="wallet"></i></span><span class="ai-name">入金</span></button>
+        <button class="app-icon" data-app="calendar"><span class="ai-tile t-cal"><i data-lucide="calendar-days"></i></span><span class="ai-name">日历</span></button>
+        <button class="app-icon" data-app="help"><span class="ai-tile t-help"><i data-lucide="circle-help"></i></span><span class="ai-name">玩法</span></button>
+        <button class="app-icon" data-app="wallpaper"><span class="ai-tile t-photo"><i data-lucide="image"></i></span><span class="ai-name">壁纸</span></button>
+        <button class="app-icon" data-app="settings"><span class="ai-tile t-set"><i data-lucide="settings"></i></span><span class="ai-name">设置</span></button>
+        <button class="app-icon" data-app="about"><span class="ai-tile t-about"><i data-lucide="cat"></i></span><span class="ai-name">关于</span></button>
+      </div>
+      <button class="ios-search" id="ios-search"><i data-lucide="search"></i>搜索</button>
+      <div class="ios-dock">
+        <button class="app-icon" data-app="trade"><span class="ai-tile t-trade"><i data-lucide="candlestick-chart"></i></span></button>
+        <button class="app-icon" data-app="chat"><span class="ai-tile t-chat"><i data-lucide="message-circle"></i></span></button>
+        <button class="app-icon" data-app="help"><span class="ai-tile t-help"><i data-lucide="circle-help"></i></span></button>
+        <button class="app-icon" data-app="settings"><span class="ai-tile t-set"><i data-lucide="settings"></i></span></button>
+      </div>
+    </div>
     <div class="win focused" id="app-window">
       <div class="win-title" data-drag>
+        <button class="ios-back" data-ios="home"><i data-lucide="chevron-left"></i>返回</button>
         <div class="lights">
           <button class="light r" data-win="close" aria-label="关闭"></button>
           <button class="light y" data-win="min" aria-label="最小化"></button>
@@ -765,7 +1095,7 @@ body{background:#0B0B0E;color:#E8E8EA}
             </div>
           </div>
           <div class="term-side">
-            <div class="tpanel">
+            <div class="tpanel" id="tp-acct">
               <h4>账户 ACCOUNT</h4>
               <div class="acc-big"><small>总余额(净值)</small><b id="acc-equity">¥100,000</b></div>
               <div class="pos-grid" style="margin-top:8px">
@@ -775,7 +1105,7 @@ body{background:#0B0B0E;color:#E8E8EA}
                 <div><small>持仓订单</small><b id="acc-count">0</b></div>
               </div>
             </div>
-            <div class="tpanel">
+            <div class="tpanel" id="tp-order">
               <h4>下单 ORDER</h4>
               <div class="seg" id="tk-dir">
                 <button class="seg-b on" data-dir="1">▲ 做多</button>
@@ -808,9 +1138,27 @@ body{background:#0B0B0E;color:#E8E8EA}
         </div>
 
         <!-- 游戏屏(仅在交易软件窗口内显示) -->
+        <div id="app-actions" class="ios-only">
+          <div class="san-wrap">
+            <div class="san-lbl"><span>理智 SAN</span><b id="san-txt">72</b></div>
+            <div class="san-bar"><i id="san-fill"></i></div>
+          </div>
+          <button data-mk="breath">深呼吸</button>
+          <button data-mk="eyes">闭眼</button>
+          <button data-mk="awaken">觉醒</button>
+        </div>
+        <div id="app-tabs" class="ios-only">
+          <button data-mtab="order" class="on"><i data-lucide="zap"></i>下单</button>
+          <button data-mtab="blotter"><i data-lucide="layout-grid"></i>订单</button>
+          <button data-mtab="acct"><i data-lucide="wallet"></i>账户</button>
+        </div>
         <section id="screen-title" class="screen">
           <div class="logo">零点杠杆<small>NEON LEVER</small></div>
           <div class="tagline">十天 · 一亿 · 别爆仓</div>
+          <div class="mode-row">
+            <button class="chip on" data-mode="classic">十天挑战</button>
+            <button class="chip" data-mode="endless">无限模式</button>
+          </div>
           <div class="title-btns">
             <button class="big-btn primary" id="btn-start">开始游戏</button>
             <button class="big-btn" id="btn-continue" style="display:none">继续上次交易</button>
@@ -854,6 +1202,7 @@ body{background:#0B0B0E;color:#E8E8EA}
     <!-- 韭菜群窗口(微信) -->
     <div class="win" id="chat-window">
       <div class="win-title" data-drag>
+        <button class="ios-back" data-ios="home"><i data-lucide="chevron-left"></i>返回</button>
         <div class="lights">
           <button class="light r" data-win="close" aria-label="关闭"></button>
           <button class="light y" data-win="min" aria-label="最小化"></button>
@@ -937,6 +1286,7 @@ body{background:#0B0B0E;color:#E8E8EA}
       </div>
     </div>
   </div>
+  <div id="home-indicator" class="ios-only"></div>
   <div id="sr-live" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)"></div>
 </div>
 <script type="module" src="/src/main.ts"></script>
